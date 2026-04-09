@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<title>Surabhi 💖</title>
+
+<style>
+body {
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:black;
+    color:white;
+    overflow:hidden;
+}
+
+/* LOCK */
+#lock {
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+input {
+    padding:12px;
+    border-radius:25px;
+    border:none;
+}
+
+/* CHAT */
+#chat {
+    display:none;
+    padding:20px;
+}
+.msg {
+    background:#262626;
+    padding:12px;
+    margin:10px;
+    border-radius:15px;
+    width:fit-content;
+    max-width:80%;
+    font-size:1.1em;
+}
+
+/* STORY */
+#story {display:none;}
+
+.slide {
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-size:cover;
+    background-position:center;
+    opacity:0;
+    transition:1s;
+}
+.active {opacity:1;}
+
+.overlay {
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+}
+
+/* PROGRESS */
+.progress {
+    display:flex;
+    position:absolute;
+    top:10px;
+    width:100%;
+    padding:0 10px;
+}
+.progress div {
+    flex:1;
+    height:4px;
+    background:rgba(255,255,255,0.3);
+    margin:2px;
+}
+.progress span {
+    display:block;
+    height:100%;
+    width:0%;
+    background:white;
+}
+
+/* CONTENT */
+.content {
+    position:absolute;
+    bottom:60px;
+    width:100%;
+    text-align:center;
+    padding:20px;
+}
+
+h1 {
+    font-family:'Great Vibes',cursive;
+    font-size:3em;
+}
+
+/* MESSAGE BOX */
+.message {
+    background:rgba(0,0,0,0.4);
+    padding:15px;
+    border-radius:15px;
+    font-size:1.2em;
+    line-height:1.7em;
+}
+
+/* BUTTON */
+button {
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:#ff416c;
+    color:white;
+}
+
+/* EFFECT */
+.effect {
+    position:absolute;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    animation:boom 1s forwards;
+}
+@keyframes boom {
+    to {transform:scale(20); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK -->
+<div id="lock">
+    <h2>💖 Enter Secret 💖</h2>
+    <input id="pass" type="password">
+    <button onclick="unlock()">Unlock 🎁</button>
+</div>
+
+<!-- CHAT -->
+<div id="chat"></div>
+
+<!-- STORY -->
+<div id="story">
+
+<div class="progress">
+    <div><span></span></div>
+    <div><span></span></div>
+    <div><span></span></div>
+</div>
+
+<div class="slide active" style="background-image:url('photo1.jpg')"></div>
+<div class="slide" style="background-image:url('photo2.jpg')"></div>
+<div class="slide" style="background-image:url('photo3.jpg')"></div>
+
+<div class="overlay"></div>
+
+<div class="content">
+    <h1>Surabhi 💖</h1>
+
+    <div class="message">
+        Advance Happy Birthday 🎉<br><br>
+
+        I didn’t want to wait till your birthday…  
+        because you are someone very special in my life ❤️<br><br>
+
+        This year, I promise we will make your birthday  
+        more fun, more memorable, and full of happiness 💫<br><br>
+
+        No matter what happens, I always want to see you smiling 😊  
+        because your smile means everything to us 💖<br><br>
+
+        You are not just my sister…  
+        you are my support, my happiness, and my strength ❤️<br><br>
+
+        And I just want to say…  
+        I’m really sorry for all the mistakes I have done 🙏💔<br><br>
+
+        But no matter what…  
+        I will always stand with you and care for you 💕
+    </div>
+
+    <button onclick="party()">Celebrate 🎆</button>
+</div>
+
+</div>
+
+<script>
+
+// PASSWORD
+function unlock(){
+    if(pass.value==="surabhi15"){
+        lock.style.display="none";
+        startChat();
+    }
+}
+
+// CHAT
+let msgs=[
+"Hey Surabhi 💖",
+"I made something for you...",
+"Don’t skip anything 😌",
+"Ready?"
+];
+
+function startChat(){
+    chat.style.display="block";
+    let i=0;
+    let interval=setInterval(()=>{
+        let d=document.createElement("div");
+        d.className="msg";
+        d.innerText=msgs[i];
+        chat.appendChild(d);
+        i++;
+        if(i===msgs.length){
+            clearInterval(interval);
+            setTimeout(()=>{
+                chat.innerHTML+="<button onclick='startStory()'>Open 🎁</button>";
+            },1000);
+        }
+    },1000);
+}
+
+// STORY
+function startStory(){
+    chat.style.display="none";
+    story.style.display="block";
+}
+
+// SLIDES
+let slides=document.querySelectorAll('.slide');
+let bars=document.querySelectorAll('.progress span');
+let i=0;
+
+setInterval(()=>{
+    let w=parseFloat(bars[i].style.width)||0;
+    w+=1;
+    bars[i].style.width=w+"%";
+
+    if(w>=100){
+        bars[i].style.width="100%";
+        slides[i].classList.remove('active');
+        i=(i+1)%slides.length;
+        slides[i].classList.add('active');
+    }
+},50);
+
+// EFFECT
+function party(){
+    for(let i=0;i<150;i++){
+        let e=document.createElement("div");
+        e.className="effect";
+        e.style.left=Math.random()*100+"vw";
+        e.style.top=Math.random()*100+"vh";
+        e.style.background=`hsl(${Math.random()*360},100%,60%)`;
+        document.body.appendChild(e);
+        setTimeout(()=>e.remove(),1000);
+    }
+}
+</script>
+
+</body>
+</html>
